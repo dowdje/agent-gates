@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { buildPack, score, scoreJudge, median } from "./blind.mjs";
+import { buildPack, score, scoreJudge, median, agreement } from "./blind.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const fx = (f) => JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", f), "utf8"));
@@ -69,4 +69,12 @@ test("the command line writes a pack and a private key, then scores", () => {
   assert.equal(r.status, 0);
   assert.match(r.stdout, /judge-b: VOID/);
   assert.match(r.stdout, /ours-a: at or under the real median with 2 of 2/);
+});
+
+test("agreement: 1 when every control is above every real item, 0.5 for a coin, ties count half", () => {
+  const k = { "01": { kind: "real" }, "02": { kind: "real" }, "03": { kind: "control" } };
+  assert.equal(agreement(k, { judge: "a", scores: { "01": 10, "02": 20, "03": 90 } }).agreement, 1);
+  assert.equal(agreement(k, { judge: "b", scores: { "01": 10, "02": 90, "03": 50 } }).agreement, 0.5);
+  assert.equal(agreement(k, { judge: "c", scores: { "01": 50, "02": 50, "03": 50 } }).agreement, 0.5);
+  assert.equal(agreement(k, { judge: "d", scores: { "01": 10 } }), null);
 });

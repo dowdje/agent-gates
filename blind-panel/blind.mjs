@@ -56,6 +56,20 @@ export function scoreJudge(key, answer, threshold = 20) {
   return { judge: answer.judge, valid: true, gap, realMedian, candidates };
 }
 
+// Agreement with known answers: over every (control, real) pair, the share where the judge scored the control
+// higher (a tie counts half). 1 means it always told them apart, 0.5 is a coin. Same number as ROC AUC.
+export function agreement(key, answer) {
+  const control = [], real = [];
+  for (const [n, v] of Object.entries(answer.scores || {})) {
+    if (!key[n] || !Number.isFinite(v)) continue;
+    if (key[n].kind === "control") control.push(v); else if (key[n].kind === "real") real.push(v);
+  }
+  if (!control.length || !real.length) return null;
+  let sum = 0;
+  for (const c of control) for (const r of real) sum += c > r ? 1 : c === r ? 0.5 : 0;
+  return { judge: answer.judge, pairs: control.length * real.length, agreement: sum / (control.length * real.length) };
+}
+
 export function score(key, answers, threshold = 20) {
   const judges = answers.map((a) => scoreJudge(key, a, threshold));
   const valid = judges.filter((j) => j.valid);
@@ -77,7 +91,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     fs.writeFileSync(path.join(b, "key.json"), JSON.stringify(key, null, 1));
     console.log(`${pack.length} items. Give judges pack.json only; keep key.json private.`);
   } else if (cmd === "score") {
-    const r = score(json(a), json(b), Number(c || 20));
+    const answers_ = json(b);
+    const r = score(json(a), answers_, Number(c || 20));
+    const keyJ = json(a);
+    for (const g of answers_.map((x) => agreement(keyJ, x)).filter(Boolean)) console.log(`${g.judge}: agrees with the known answers on ${(g.agreement * 100).toFixed(1)}% of ${g.pairs} pairs`);
     for (const j of r.judges) console.log(j.valid ? `${j.judge}: counted (control gap ${j.gap}, real median ${j.realMedian})` : `${j.judge}: VOID, ${j.why}`);
     for (const k of r.candidates) console.log(`${k.id}: at or under the real median with ${k.passed} of ${k.judges} counted judges (scores ${k.scores.join(", ")})`);
   } else { console.error("usage: blind.mjs pack <items.json> <out-dir> [seed] | score <key.json> <answers.json> [threshold]"); process.exit(2); }

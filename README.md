@@ -78,7 +78,7 @@ node blind-panel/blind.mjs pack blind-panel/fixtures/items.json out/ 7
 node blind-panel/blind.mjs score blind-panel/fixtures/key.json blind-panel/fixtures/answers.json 20
 ```
 
-`pack` shuffles the items with a seed and writes `pack.json` (numbers and files only, for the judges) and `key.json` (what each number is, kept private). Each judge scores every item 0 to 100 for how likely it is model-made. `score` voids any judge whose control median is less than the threshold above its real-item median, then reports each candidate against each counted judge's real median: at or under it passes. The fixture has one judge that cannot tell and is voided.
+`pack` shuffles the items with a seed and writes `pack.json` (numbers and files only, for the judges) and `key.json` (what each number is, kept private). Each judge scores every item 0 to 100 for how likely it is model-made. `score` voids any judge whose control median is less than the threshold above its real-item median, then reports each candidate against each counted judge's real median: at or under it passes. It also prints each judge's agreement with the known answers: over every pair of a control item and a real one, the share where the judge scored the control higher (the same number as ROC AUC). The fixture has one judge that cannot tell and is voided.
 
 Test: `node --test blind-panel/`
 
