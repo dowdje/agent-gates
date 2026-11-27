@@ -1,0 +1,13 @@
+[
+  { "id": "real-a", "kind": "real", "file": "shots/real-a.png" },
+  { "id": "real-b", "kind": "real", "file": "shots/real-b.png" },
+  { "id": "real-c", "kind": "real", "file": "shots/real-c.png" },
+  { "id": "real-d", "kind": "real", "file": "shots/real-d.png" },
+  { "id": "real-e", "kind": "real", "file": "shots/real-e.png" },
+  { "id": "real-f", "kind": "real", "file": "shots/real-f.png" },
+  { "id": "made-1", "kind": "control", "file": "shots/made-1.png" },
+  { "id": "made-2", "kind": "control", "file": "shots/made-2.png" },
+  { "id": "made-3", "kind": "control", "file": "shots/made-3.png" },
+  { "id": "ours-a", "kind": "candidate", "file": "shots/ours-a.png" },
+  { "id": "ours-b", "kind": "candidate", "file": "shots/ours-b.png" }
+]

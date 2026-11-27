@@ -1,0 +1,11 @@
+{
+  "name": "agent-gates",
+  "version": "1.0.0",
+  "description": "Small, tested control patterns for work done by coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  }
+}

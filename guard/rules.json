@@ -1,0 +1,31 @@
+[
+  {
+    "name": "no-commit-without-approval",
+    "tools": ["Bash"],
+    "field": "command",
+    "match": ["(^|[;&|(\\n])\\s*(\\w+=\\S+\\s+)*git\\s+(-\\S+\\s+(\\S+\\s+)?)*(commit|push)\\b"],
+    "unless_file": ".approvals/commit-ok",
+    "message": "Blocked: nothing is committed or pushed unless the owner asks. When he has asked, write his words to .approvals/commit-ok, commit, then delete that file."
+  },
+  {
+    "name": "ledger-by-hand-bash",
+    "tools": ["Bash"],
+    "field": "command",
+    "match": [">\\s*\\S*costs/ledger\\.jsonl"],
+    "message": "Blocked: the cost ledger is written by tools/run_paid.mjs itself, not by hand."
+  },
+  {
+    "name": "ledger-by-hand-edit",
+    "tools": ["Edit", "Write", "NotebookEdit"],
+    "field": "file_path",
+    "match": ["(^|/)costs/ledger\\.jsonl$"],
+    "message": "Blocked: the cost ledger is written by tools/run_paid.mjs itself, not by hand."
+  },
+  {
+    "name": "paid-calls-through-the-runner",
+    "tools": ["Bash"],
+    "field": "command",
+    "match": ["\\b(curl|wget)\\b", "api\\.paid-model\\.example"],
+    "message": "Blocked: paid generation goes through tools/run_paid.mjs, which writes the ledger and holds the spending cap. No direct calls to the paid service."
+  }
+]

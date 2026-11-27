@@ -1,0 +1,13 @@
+{
+ "01": { "id": "real-a", "kind": "real" },
+ "02": { "id": "made-1", "kind": "control" },
+ "03": { "id": "ours-a", "kind": "candidate" },
+ "04": { "id": "real-b", "kind": "real" },
+ "05": { "id": "real-c", "kind": "real" },
+ "06": { "id": "made-2", "kind": "control" },
+ "07": { "id": "real-d", "kind": "real" },
+ "08": { "id": "ours-b", "kind": "candidate" },
+ "09": { "id": "real-e", "kind": "real" },
+ "10": { "id": "made-3", "kind": "control" },
+ "11": { "id": "real-f", "kind": "real" }
+}
